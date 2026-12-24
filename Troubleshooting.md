@@ -12,9 +12,13 @@
 | exit 64 | app older than the CLI | rebuild and reinstall the app |
 | Keychain prompt after every rebuild | app signed ad hoc | sign with an Apple Development certificate |
 | container: connection refused | Settings → Containers is off | turn it on |
-| container: key path is a directory | Docker created it before the key file existed | inspect the mistaken mount first; remove only the unintended empty directory, use **Write key file**, then recreate the container |
-| "Move N credentials to Harbor's new keychain" | switched to a Developer ID build | **Move now**, allow each prompt once |
+| container: key path is a directory | Docker created it before the key file existed | inspect the mistaken mount first; remove only the unintended empty directory, use **Write Key File**, then recreate the container |
+| "Move N credentials to Harbor's new keychain" | switched to a Developer ID build | **Move Now**, allow each prompt once |
 | Harbor doesn't start at login after an update | bundle ID changed | turn **Launch at login** on again |
+| "isn't linked to an agent" | no key in this environment, and its app isn't linked | add the key or link the app; see [Agents and grants](Agents-and-grants) |
+| a followed Mac's changes don't arrive | its backup is off, iCloud Drive is off, or the file hasn't synced yet | look at the status under **Settings → iCloud backup** on both Macs |
+| "This backup now comes from a different Mac" | another Mac with the same name wrote that file | **Restore from iCloud…** and choose again |
+| a linked app does nothing after a restore | linked apps from a backup arrive not turned on | open the agent and choose **Turn On** |
 | `harbor` doesn't match the app you opened | more than one copy of Harbor running | keep one copy and open it by its full path; see [Two copies of Harbor running](#two-copies-of-harbor-running) |
 
 ## Grant ticked but `harbor list` is empty
@@ -27,7 +31,7 @@
 
 ```sh
 pgrep -fl "Credential Harbor"             # inspect matches; confirm actual app instances
-harbor help | head -1                       # which CLI build answers
+harbor --version                            # which CLI build answers
 ls -l /Users/Shared/CredentialHarbor/       # socket owner and time
 ```
 
@@ -45,12 +49,14 @@ ls -l /Users/Shared/CredentialHarbor/       # socket owner and time
 
 Running more than one copy of Credential Harbor at the same time can cause problems. Each copy installs its own `harbor` CLI when it starts, so the CLI and the app you are looking at can disagree.
 
-1. Keep one copy of the app, in `~/Applications/Credential Harbor.app`. Delete older copies, or move them where they won't be opened.
+Since 1.7, a second copy of 1.7 brings the running one forward and quits. An older copy can still take over; Harbor then shows a warning with **Quit Other Copies**.
+
+1. Keep one copy of the app, in `~/Applications/Credential Harbor.app` (or `/Applications` if a package installed it). Delete older copies, or move them where they won't be opened.
 2. Quit any extra copies. `pgrep -fl "Credential Harbor.app/Contents/MacOS"` should list one.
 3. Open Harbor by its full path, for example `open "$HOME/Applications/Credential Harbor.app"`, not by its name.
 4. Run `harbor doctor` to confirm the CLI reaches the copy you opened.
 
 ## Developer ID data loss (1.6.0 and 1.6.1)
 
-In Developer ID builds, **Remove old copies** and **Add / Replace** of an unsynced credential could delete credentials. 1.6.2 fixes it. If you ran 1.6.0 or 1.6.1 with a Developer ID build, update and check your credential list. Free-account builds were not affected.
+In Developer ID builds, **Remove Old Copies** and **Add / Replace** of an unsynced credential could delete credentials. 1.6.2 fixes it. If you ran 1.6.0 or 1.6.1 with a Developer ID build, update and check your credential list. Free-account builds were not affected.
 

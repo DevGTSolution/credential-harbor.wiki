@@ -10,9 +10,9 @@ Follow [Install and launch](Install-and-launch) for requirements and the source 
 
 In **Credentials**, choose **Add**. Name the credential `AI-DEMO-SERVER`, enter a throwaway value that does not work anywhere, and add a note like “Local Harbor walkthrough, no real server.” The username is optional. Keep the value out of the note, screenshots, and chat. Save the credential. At this point it still isn't granted to any agent.
 
-![Credential Harbor showing the single fake AI-DEMO-Wiki credential, demo-user and no agent grants](assets/credentials-list.png)
+![Credentials page with one demo credential, AI-DEMO-SERVER, its note, and four demo agents that can't use it yet](assets/credentials-list.png)
 
-*Actual app-window capture: one disposable `AI-DEMO-Wiki` credential with username `demo-user`, never used and granted to zero agents. The walkthrough uses `AI-DEMO-SERVER` as its example name; use your chosen name consistently. This image does not demonstrate a completed CLI test.*
+*Demo data. AI-DEMO-SERVER is saved with a note, and no agent can use it yet.*
 
 ## 3. Connect one agent and grant only that credential
 

@@ -28,7 +28,7 @@ Before scheduling, verify grants and run a noninteractive test. Do not rely on a
 ## Give a service its own key file
 
 1. Add an **Other** agent and give it only the credentials required by the service.
-2. Select **Generate key → Write key file**.
+2. Select **Generate Key → Write Key File**.
 3. Use the exact path Harbor reports under `/Users/Shared/CredentialHarbor/keys/`.
 4. Have the service read the key at startup into `HARBOR_AGENT_KEY`, without printing it or enabling shell tracing.
 
@@ -41,7 +41,7 @@ Harbor must already be running. A pre-login job cannot rely on launch at login.
 Container callers require an agent key; linked-app recognition cannot inspect their process tree.
 
 1. Enable **Settings → Containers** in Harbor.
-2. Create a **Hermes** container agent, grant its required credentials, and choose **Generate key → Write key file**.
+2. Create a **Hermes** container agent, grant its required credentials, and choose **Generate Key → Write Key File**.
 3. Create the key file before starting the container.
 4. Mount the CLI directory and that key file read-only.
 

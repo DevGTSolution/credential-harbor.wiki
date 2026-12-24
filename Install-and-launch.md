@@ -28,9 +28,11 @@ On first launch the app installs the CLI to `/Users/Shared/CredentialHarbor/bin/
 1. Open `~/Applications/Credential Harbor.app`. It starts in the menu bar (shield icon), not the Dock.
 2. Menu bar icon → **Open Credential Harbor**.
 3. **Settings → Launch at login**: turn on **Start Credential Harbor in the menu bar at login**.
-4. Check the CLI: `harbor help`. If the command is not found, check whether `~/.local/bin` is on your shell’s `PATH` and whether the CLI was installed.
+4. Check the CLI: `harbor --version` prints the version and build. If the command is not found, check whether `~/.local/bin` is on your shell’s `PATH` and whether the CLI was installed.
 
-**Launch by path, not by bundle ID.** Old rollback copies of Harbor can stay registered with macOS under the same bundle ID. Launching by ID (`open -b …`), or an old CLI that auto-launches the app by ID, can start an old copy instead of the current one. Always use the full path:
+**On a new Mac**, if your other Macs have a Harbor backup in iCloud Drive, Harbor offers **Set up from another Mac?** the first time you open its window. Choose a Mac, or **Set Up as New**. See [Backup and follow a Mac](Backup-and-follow-a-Mac).
+
+**Launch by path, not by bundle ID.** Old rollback copies of Harbor can stay registered with macOS under the same bundle ID. Launching by ID (`open -b …`), or an old CLI that auto-launches the app by ID, can start an old copy instead of the current one. Since 1.7 a second 1.7 copy brings the running one forward and quits, but older builds still take over. Always use the full path:
 
 ```sh
 open "$HOME/Applications/Credential Harbor.app"
@@ -41,7 +43,7 @@ open "$HOME/Applications/Credential Harbor.app"
 1. Quit Harbor from the menu bar (this cuts every agent off until it's back).
 2. `zsh build-app.sh --install` from the new source.
 3. Relaunch by path.
-4. Confirm only one Harbor is running and the CLI matches: `pgrep -fl "Credential Harbor"` and `harbor doctor`.
+4. Confirm only one Harbor is running and the CLI matches: `pgrep -fl "Credential Harbor"`, `harbor --version` and `harbor doctor`.
 5. Switching to a Developer ID build changes the bundle ID: turn **Launch at login** on again.
 
 ## Rollback copies

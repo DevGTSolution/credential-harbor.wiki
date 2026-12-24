@@ -5,6 +5,7 @@
 * [CLI reference](CLI-reference)
 * [Activity and settings](Activity-and-settings)
 * [Jobs and containers](Jobs-and-containers)
+* [Backup and follow a Mac](Backup-and-follow-a-Mac)
 * [Troubleshooting](Troubleshooting)
 * [Security model](Security-model)
 

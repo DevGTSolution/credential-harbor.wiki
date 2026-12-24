@@ -2,11 +2,25 @@
 
 ## Review requests
 
-Open **Activity** to see which agent requested which credential and the reported exit code. The menu-bar menu also shows recent requests. Harbor does not log secret values. Activity helps review requests, but Harbor is not a sandbox: grant access only to agents you trust. See [Security model](Security-model).
+Open **Activity** to see which agent requested which credential and the reported exit code. Every call that reaches the app is listed: `run`, `ssh`, `script`, `list`, `check` and `doctor`, allowed or denied. The menu-bar menu also shows recent requests. Harbor does not log secret values. Activity helps review requests, but Harbor is not a sandbox: grant access only to agents you trust. See [Security model](Security-model).
 
-![Activity with no requests recorded](assets/activity-empty.png)
+![Activity page with seven demo calls; one was denied because the agent may not use that credential](assets/activity-list.png)
 
-*The demo Activity page has no activity yet. This illustrates the empty log, not a successful call or denial test.*
+*Demo data. DEMO-AGENT-2 was denied AI-DEMO-SERVER because it isn't ticked for that agent.*
+
+**Export** saves the log as a file. With one agent selected, it offers that agent's rows or all rows.
+
+## Send activity to a log server
+
+**Settings → Log export** sends the same events to Loki, a JSON webhook or syslog (UDP). Choose the type, enter the address, optionally pick a credential to sign in with, then **Send Test Event**. Events hold the agent, credential names, command, result, user and time, never a secret Harbor handed out. Loki and webhook events wait on disk while the server is down; syslog over UDP has no delivery check.
+
+Commands are sent as typed, so a secret pasted straight into a command would be in the log. Use `{{AI-X}}` instead.
+
+Every event also goes to the macOS log (subsystem `com.devgtsolution.credentialharbor`), with the command text marked private.
+
+![Log export set to Loki with an example.com address and no sign-in, above the iCloud backup card](assets/settings-log-export.png)
+
+*Demo data. Events go to a Loki server, with no sign-in chosen.*
 
 ## Pause or remove access
 
@@ -19,35 +33,33 @@ Removing a Harbor grant does not revoke the credential at its external provider.
 
 ## Replace credentials and agent keys
 
-Use **Replace secret** on a credential to update Harbor's stored value while retaining its name, notes and grants. If the external service requires rotation, update the credential there too.
+Use **Edit** on a credential to change its username, its secret or both while keeping its name, notes and grants. If the external service requires rotation, update the credential there too.
 
-Use **Replace key** on an agent to issue a new Harbor key. Harbor rewrites its managed key file. Config-based agents need the replacement key and a restart; verify that other consumers reload the updated file. Never paste keys into prompts or include them in documentation screenshots.
+Use **Replace Key** on an agent to issue a new Harbor key. Harbor rewrites its managed key file. Config-based agents need the replacement key and a restart; verify that other consumers reload the updated file. Never paste keys into prompts or include them in documentation screenshots.
 
 ## Everyday settings
 
-Settings includes launch at login, notifications, activity retention, theme, Pause all and Containers. Enable launch at login if Harbor should be available after sign-in. Unattended commands still require the app to be running; see [Jobs and containers](Jobs-and-containers).
+Settings includes launch at login, notifications, activity retention, theme, Pause all, log export, iCloud backup and Containers. The **System** theme follows the Mac's light or dark mode and accent color. Enable launch at login if Harbor should be available after sign-in. Unattended commands still require the app to be running; see [Jobs and containers](Jobs-and-containers).
 
 ![General Settings controls in Credential Harbor](assets/settings-general.png)
 
-*The demo Settings page shows theme, Pause all, notifications, launch at login and retention controls. The displayed build is 1.6.3 (163), the version this wiki covers. No settings were changed for the walkthrough.*
+*Demo data. Theme, Pause all, notifications, launch at login and how long activity is kept.*
 
-## Export or import a setup
+## Keyboard shortcuts
 
-1. Open **Settings → Export settings…** and save the settings file.
-2. On the destination Mac, choose **Import settings…**.
-3. Review proposed changes, especially new grants, linked apps, unpaused agents and Containers.
-4. Import only the intended changes.
-5. Add or approve credentials on that Mac and generate its agent keys.
+| Shortcut | Action |
+| -- | -- |
+| ⌘1 to ⌘4 | Credentials, Agents, Activity, Settings |
+| ⌘N | New credential |
+| ⇧⌘N | New agent |
+| ⌘F | Find a credential |
+| ⌘, | Settings |
+| ↑ ↓ | Move through a list |
+| Esc | Cancel a sheet |
 
-Exports include agent definitions, credential grants by name, credential notes and selected settings. They exclude secrets, usernames, agent keys and key files, health-check commands, activity history and last-used times.
+## Back up, move or follow a setup
 
-Import matches agents by name and applies their imported settings. Destination-only agents remain; newly imported agents have no key.
-
-![Settings export and import controls with Containers switched off](assets/settings-containers-backup.png)
-
-*Lower Settings shows export/import controls and Containers switched off. No export, import or container connection was performed for this image.*
-
-Treat exports as private configuration: they reveal credential names, grants and notes. Secret syncing through iCloud Keychain is a separate, optional Developer ID build feature.
+See [Backup and follow a Mac](Backup-and-follow-a-Mac).
 
 [Home](Home) · [Agents and grants](Agents-and-grants) · [Troubleshooting](Troubleshooting)
 
